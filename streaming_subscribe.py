@@ -14,8 +14,7 @@ import whisper
 ----------------------------
 线程1: Aria 音频回调线程,reshape(N,7),用一个干净通道,Aria给的音频是：整型 PCM,whisper要的是float32,大致在 [-1, 1]
 把音频交给队列
-第二个线程（audio_worker）是：
-专门负责“听音频、判断一句话什么时候结束、然后把整句话交给 Whisper”的人
+线程2: 一直监听队列里的音频，把这些音频拼起来判断我是不是在说话，当判断一句话结束时，就把整句话交给 Whisper 处理
 """
 
 def parse_args() -> argparse.Namespace:
